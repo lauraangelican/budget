@@ -78,6 +78,12 @@ export function getCategory(id) {
   return data.categories.find((c) => c.id === id) || { id, name: 'Unknown', icon: '❓' };
 }
 
+/** Find a category by its name, ignoring upper/lower case. */
+export function findCategoryByName(name) {
+  const wanted = name.trim().toLowerCase();
+  return data.categories.find((c) => c.name.toLowerCase() === wanted) || null;
+}
+
 /** Expenses between two 'YYYY-MM-DD' dates, inclusive. */
 export function expensesBetween(startDate, endDate) {
   // ISO dates compare correctly as plain text: '2026-12-07' < '2026-12-13'
@@ -103,6 +109,33 @@ export function addExpense({ amount, categoryId, note, date }) {
   data.expenses.push(expense);
   save();
   return expense;
+}
+
+/**
+ * Add expenses from a backup. Merges with what's already here:
+ * an expense whose id is already saved is skipped, so restoring
+ * the same file twice never creates duplicates.
+ */
+export function importExpenses(list) {
+  const known = new Set(data.expenses.map((e) => e.id));
+  let added = 0;
+  let duplicates = 0;
+  for (const e of list) {
+    if (e.id && known.has(e.id)) { duplicates++; continue; }
+    const id = e.id || newId();
+    data.expenses.push({
+      id,
+      amount: e.amount,
+      categoryId: e.categoryId,
+      note: e.note || '',
+      date: e.date,
+      createdAt: e.createdAt || new Date().toISOString(),
+    });
+    known.add(id);
+    added++;
+  }
+  if (added) save();
+  return { added, duplicates };
 }
 
 export function deleteExpense(id) {

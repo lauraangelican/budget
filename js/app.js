@@ -2,6 +2,7 @@
 import * as store from './store.js';
 import { todayISO, weekRange, formatRange, formatMoney, currencySymbol } from './utils.js';
 import { initWeekView, renderWeekView, resetToCurrentWeek } from './week.js';
+import { initSettings, renderSettings } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -148,6 +149,7 @@ function showView(name) {
 /** Redraw whichever screen is showing (after data changes). */
 function renderAll() {
   if (currentView === 'week') renderWeekView();
+  else if (currentView === 'settings') renderSettings();
   else render();
 }
 
@@ -162,6 +164,7 @@ $('week-header').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showView('week'); }
 });
 initWeekView({ onChange: renderAll });
+initSettings({ onChange: renderAll });
 
 $('keypad').addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-key]');

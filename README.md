@@ -22,6 +22,11 @@ Then open http://localhost:8000 in Safari. For a phone-sized view, use Develop â
 | `js/utils.js` | Date and money helpers |
 | `js/app.js` | Start-up, the tab bar, and the quick-entry screen |
 | `js/week.js` | The week overview: total vs budget, by category, list of expenses |
+| `js/settings.js` | Settings screen: export to CSV and restore from CSV |
+| `js/csv.js` | Reading and writing CSV text |
+
+Export columns: `Date, Amount, Currency, Category, Note, ID, Created`. Restoring merges
+with existing data and skips rows whose ID is already saved.
 
 Weeks are never "reset": each expense keeps its date, and the overview shows only
 the expenses dated inside the chosen week. A new week therefore starts at Â£0 on its own,

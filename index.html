@@ -84,6 +84,25 @@
     </div>
    </section>
 
+   <!-- ===== Screen 3: Settings ===== -->
+   <section id="view-settings" class="view" hidden>
+    <h1 class="screen-title">Settings</h1>
+
+    <div class="card data-card">
+      <h2>Your data</h2>
+      <p id="data-summary"></p>
+      <button type="button" class="btn" id="export-btn">Export to CSV</button>
+      <button type="button" class="btn secondary" id="import-btn">Restore from CSV…</button>
+      <input type="file" id="import-file" accept=".csv,text/csv" hidden>
+      <p class="status" id="data-status" role="status"></p>
+      <p class="small muted">
+        Your expenses are stored only on this phone. Export now and then as a backup:
+        removing the app from your home screen deletes its data.
+        Restoring adds expenses from a file and skips any already saved.
+      </p>
+    </div>
+   </section>
+
     <div id="toast" class="toast" role="status" hidden>
       <span id="toast-text"></span>
       <button type="button" id="undo">Undo</button>
@@ -94,6 +113,7 @@
   <nav class="tabbar" aria-label="Screens">
     <button type="button" class="tab" data-view="add" aria-current="page"><span class="tab-icon" aria-hidden="true">＋</span>Add</button>
     <button type="button" class="tab" data-view="week"><span class="tab-icon" aria-hidden="true">▤</span>This week</button>
+    <button type="button" class="tab" data-view="settings"><span class="tab-icon" aria-hidden="true">⚙︎</span>Settings</button>
   </nav>
 </body>
 </html>

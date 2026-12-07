@@ -296,3 +296,24 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; c
   .keypad button { min-height: 44px; font-size: 22px; }
   .save { min-height: 48px; }
 }
+
+/* ---- Settings screen ---- */
+.screen-title { font-size: 28px; font-weight: 700; margin: 4px 0; }
+.data-card { display: flex; flex-direction: column; gap: 10px; }
+.data-card p { margin: 0; }
+.btn {
+  min-height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+.btn.secondary { background: var(--key-active); color: var(--text); }
+@media (prefers-color-scheme: dark) { .btn:not(.secondary) { color: #042f2e; } }
+.btn:active { opacity: .8; }
+.status { font-weight: 600; color: var(--accent); }
+.status:empty { display: none; }
+.status.is-error { color: var(--over); }
+.small { font-size: 13px; line-height: 1.4; }
