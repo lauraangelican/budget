@@ -73,11 +73,20 @@ export function getExpenses() {
   return data.expenses;
 }
 
+/** Look up a category; falls back gracefully if it was since removed. */
+export function getCategory(id) {
+  return data.categories.find((c) => c.id === id) || { id, name: 'Unknown', icon: '❓' };
+}
+
+/** Expenses between two 'YYYY-MM-DD' dates, inclusive. */
+export function expensesBetween(startDate, endDate) {
+  // ISO dates compare correctly as plain text: '2026-12-07' < '2026-12-13'
+  return data.expenses.filter((e) => e.date >= startDate && e.date <= endDate);
+}
+
 /** Total pence spent between two 'YYYY-MM-DD' dates, inclusive. */
 export function totalSpent(startDate, endDate) {
-  return data.expenses
-    .filter((e) => e.date >= startDate && e.date <= endDate) // ISO dates sort as text
-    .reduce((sum, e) => sum + e.amount, 0);
+  return expensesBetween(startDate, endDate).reduce((sum, e) => sum + e.amount, 0);
 }
 
 // ---- Writing ----

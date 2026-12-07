@@ -20,7 +20,12 @@ Then open http://localhost:8000 in Safari. For a phone-sized view, use Develop â
 | `css/styles.css` | How it looks, including dark mode |
 | `js/store.js` | Saving and loading data (the only file that touches storage) |
 | `js/utils.js` | Date and money helpers |
-| `js/app.js` | The quick-entry screen's behaviour |
+| `js/app.js` | Start-up, the tab bar, and the quick-entry screen |
+| `js/week.js` | The week overview: total vs budget, by category, list of expenses |
+
+Weeks are never "reset": each expense keeps its date, and the overview shows only
+the expenses dated inside the chosen week. A new week therefore starts at Â£0 on its own,
+and past weeks stay available.
 
 ## Data format
 

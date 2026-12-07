@@ -1,6 +1,7 @@
-// The quick-entry screen: wires the HTML to the data layer.
+// App start-up, the tab bar, and the quick-entry screen.
 import * as store from './store.js';
 import { todayISO, weekRange, formatRange, formatMoney, currencySymbol } from './utils.js';
+import { initWeekView, renderWeekView, resetToCurrentWeek } from './week.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -126,10 +127,41 @@ function undo() {
   if (lastSaved) store.deleteExpense(lastSaved.id);
   lastSaved = null;
   $('toast').hidden = true;
-  render();
+  renderAll();
+}
+
+// ---- Switching screens ----
+
+let currentView = 'add';
+
+function showView(name) {
+  currentView = name;
+  for (const view of document.querySelectorAll('.view')) view.hidden = view.id !== `view-${name}`;
+  for (const tab of document.querySelectorAll('.tab')) {
+    tab.setAttribute('aria-current', tab.dataset.view === name ? 'page' : 'false');
+  }
+  if (name === 'week') resetToCurrentWeek();
+  renderAll();
+  window.scrollTo(0, 0);
+}
+
+/** Redraw whichever screen is showing (after data changes). */
+function renderAll() {
+  if (currentView === 'week') renderWeekView();
+  else render();
 }
 
 // ---- Start up ----
+
+document.querySelector('.tabbar').addEventListener('click', (e) => {
+  const tab = e.target.closest('.tab');
+  if (tab) showView(tab.dataset.view);
+});
+$('week-header').addEventListener('click', () => showView('week'));
+$('week-header').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showView('week'); }
+});
+initWeekView({ onChange: renderAll });
 
 $('keypad').addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-key]');
@@ -148,7 +180,7 @@ $('undo').addEventListener('click', undo);
 
 // A computer keyboard works too, which is handy when testing on the Mac.
 document.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT') return;
+  if (e.target.tagName === 'INPUT' || currentView !== 'add') return;
   if (/^[0-9.]$/.test(e.key)) pressKey(e.key);
   else if (e.key === 'Backspace') pressKey('back');
 });
@@ -157,7 +189,7 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   if (!amountText && !$('note').value) $('date').value = todayISO();
-  render();
+  renderAll();
 });
 
 resetForm();

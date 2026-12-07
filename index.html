@@ -12,10 +12,12 @@
 </head>
 <body>
   <main class="app">
-    <header class="week" aria-live="polite">
+   <!-- ===== Screen 1: Add an expense ===== -->
+   <section id="view-add" class="view">
+    <header class="week is-link" id="week-header" aria-live="polite" role="button" tabindex="0" aria-label="This week's overview">
       <div class="week-top">
-        <span class="week-label">This week</span>
-        <span class="week-dates" id="week-dates"></span>
+        <span class="week-label">This week · <span id="week-dates"></span></span>
+        <span class="week-more">Details ›</span>
       </div>
       <div class="week-left">
         <strong id="left-amount">£100.00</strong>
@@ -52,11 +54,46 @@
 
       <button type="submit" id="save" class="save" disabled>Add expense</button>
     </form>
+   </section>
+
+   <!-- ===== Screen 2: Week overview ===== -->
+   <section id="view-week" class="view" hidden>
+    <div class="week-nav">
+      <button type="button" id="prev-week" aria-label="Previous week">‹</button>
+      <div class="week-nav-text">
+        <div class="week-nav-title" id="wk-title">This week</div>
+        <div class="week-nav-dates" id="wk-dates"></div>
+      </div>
+      <button type="button" id="next-week" aria-label="Next week">›</button>
+    </div>
+
+    <div class="card summary" id="wk-summary">
+      <div><span class="spent" id="wk-spent">£0.00</span> <span class="muted">spent of <span id="wk-budget">£100.00</span></span></div>
+      <div class="bar" aria-hidden="true"><div class="bar-fill" id="wk-bar"></div></div>
+      <div class="left" id="wk-left"></div>
+    </div>
+
+    <div class="card">
+      <h2>By category</h2>
+      <ul class="cat-list" id="wk-cats"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Expenses <span class="hint">Tap one to delete it</span></h2>
+      <div id="wk-list"></div>
+    </div>
+   </section>
 
     <div id="toast" class="toast" role="status" hidden>
       <span id="toast-text"></span>
       <button type="button" id="undo">Undo</button>
     </div>
   </main>
+
+  <!-- Bottom tab bar: switches between the two screens -->
+  <nav class="tabbar" aria-label="Screens">
+    <button type="button" class="tab" data-view="add" aria-current="page"><span class="tab-icon" aria-hidden="true">＋</span>Add</button>
+    <button type="button" class="tab" data-view="week"><span class="tab-icon" aria-hidden="true">▤</span>This week</button>
+  </nav>
 </body>
 </html>
