@@ -24,6 +24,15 @@ Then open http://localhost:8000 in Safari. For a phone-sized view, use Develop â
 | `js/week.js` | The week overview: total vs budget, by category, list of expenses |
 | `js/settings.js` | Settings screen: export to CSV and restore from CSV |
 | `js/csv.js` | Reading and writing CSV text |
+| `manifest.webmanifest` | App name, icon and full-screen mode for "Add to Home Screen" |
+| `sw.js` | Service worker: saves the app's files so it opens offline |
+| `icons/` | Home-screen icons |
+
+## Offline and updates
+
+`sw.js` serves the app from a saved copy, then quietly fetches the latest files.
+After publishing an update, the phone shows it the second time the app is opened.
+If you add, rename or remove a file, add it to `APP_FILES` in `sw.js` and bump `CACHE`.
 
 Export columns: `Date, Amount, Currency, Category, Note, ID, Created`. Restoring merges
 with existing data and skips rows whose ID is already saved.

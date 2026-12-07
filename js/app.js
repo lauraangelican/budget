@@ -196,3 +196,12 @@ document.addEventListener('visibilitychange', () => {
 });
 
 resetForm();
+
+// Offline support: register the service worker (see sw.js).
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('Offline mode unavailable', err));
+}
+// Ask the browser to treat our saved data as important and not clear it to free up space.
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persist().catch(() => {});
+}
