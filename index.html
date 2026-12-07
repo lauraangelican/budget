@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover lets the app use the full iPhone screen, including around the notch -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <title>Budget</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- type="module" lets the JS files import from each other, like Python modules -->
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="week" aria-live="polite">
+      <div class="week-top">
+        <span class="week-label">This week</span>
+        <span class="week-dates" id="week-dates"></span>
+      </div>
+      <div class="week-left">
+        <strong id="left-amount">£100.00</strong>
+        <span id="left-label">left of</span>
+        <span id="budget-amount">£100.00</span>
+      </div>
+      <div class="bar" aria-hidden="true"><div class="bar-fill" id="bar-fill"></div></div>
+    </header>
+
+    <form id="entry" class="entry" autocomplete="off">
+      <output id="amount" class="amount" aria-label="Amount">£0</output>
+
+      <div class="categories" id="categories" role="group" aria-label="Category"></div>
+
+      <div class="details">
+        <input id="note" type="text" placeholder="Note (optional)" maxlength="80" enterkeyhint="done" aria-label="Note">
+        <input id="date" type="date" required aria-label="Date">
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" data-key=".">.</button>
+        <button type="button" data-key="0">0</button>
+        <button type="button" data-key="back" aria-label="Delete">⌫</button>
+      </div>
+
+      <button type="submit" id="save" class="save" disabled>Add expense</button>
+    </form>
+
+    <div id="toast" class="toast" role="status" hidden>
+      <span id="toast-text"></span>
+      <button type="button" id="undo">Undo</button>
+    </div>
+  </main>
+</body>
+</html>
